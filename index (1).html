@@ -1,0 +1,257 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AquaQuadRO Manager</title>
+<style>
+:root{--ink:#0a2a5e;--deep:#04122e;--blue:#0b63ce;--sky:#1ea7ff;--mist:#eef7ff;--line:#cfe3f7;--green:#23803a;--red:#c0392b}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--mist);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+header{background:var(--deep);color:#fff;padding:14px 16px}header b{font-size:1.3rem}header b em{color:var(--sky);font-style:normal}
+nav{display:flex;gap:6px;overflow-x:auto;background:var(--deep);padding:0 12px 12px;position:sticky;top:0;z-index:2}
+nav button{background:transparent;color:#c6d8f5;border:1px solid #31507f;border-radius:999px;padding:8px 14px;white-space:nowrap;cursor:pointer;font:inherit}
+nav button.on{background:var(--sky);color:var(--deep);border-color:var(--sky);font-weight:700}
+main{max-width:980px;margin:auto;padding:16px}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 12px;font-size:1.15rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end}
+label{display:block;font-weight:600;font-size:.85rem}
+input,select{width:100%;margin-top:4px;padding:10px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 18px;font:600 1rem system-ui;cursor:pointer}
+.btn.alt{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+.del{background:none;border:0;color:var(--red);cursor:pointer;font:inherit}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:#fff;border-radius:14px;padding:14px;border-left:5px solid var(--sky)}.stat span{display:block;font-size:.82rem;color:#4d648a}.stat strong{font-size:1.5rem}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.note{font-size:.85rem;color:#4d648a}
+#inv{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(10,42,94,.14);max-width:760px;margin:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ih{background:radial-gradient(500px 220px at 90% 0,#0d5fc4,transparent 70%),linear-gradient(135deg,#04122e,#0a2a5e);color:#fff;padding:28px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.logo{display:flex;gap:12px;align-items:center}.logo svg{width:36px;height:45px;flex:none}
+.wm{font-size:1.6rem;font-weight:800;line-height:1.1}.wm i{color:#7fe0ff}.wm em{font-style:normal;font-size:.7em;margin-left:5px;padding:1px 7px;border-radius:7px;background:linear-gradient(135deg,#1ea7ff,#3f9b1f)}
+.logo small{display:block;font-size:.62rem;letter-spacing:.2em;color:#c6d8f5;margin-top:4px}
+.it{text-align:right;margin-left:auto}.it h3{margin:0;font-size:1.9rem;letter-spacing:.18em;color:#7fe0ff}.it div{font-size:.9rem;color:#c6d8f5}
+.stripe{height:5px;background:linear-gradient(90deg,#1ea7ff,#3f9b1f)}
+.ib{padding:28px}
+.meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.meta small{display:block;letter-spacing:.14em;font-size:.68rem;font-weight:700;color:var(--blue);margin-bottom:4px}
+.meta strong{font-size:1.15rem}
+.badge{align-self:flex-start;border-radius:999px;padding:6px 18px;font-weight:700;font-size:.85rem;letter-spacing:.1em;background:#fdecea;color:var(--red)}.badge.Paid{background:#e6f5ea;color:var(--green)}
+#inv table{min-width:100%}#inv th{background:var(--mist);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:11px 10px}#inv td{padding:13px 10px}
+#inv th:not(:first-child),#inv td:not(:first-child){text-align:right}
+.tot{margin:22px 0 0 auto;max-width:300px;background:linear-gradient(135deg,#0a2a5e,#04122e);color:#fff;border-radius:14px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tot strong{font-size:1.55rem}
+.ft{margin-top:28px;border-top:1px dashed var(--line);padding-top:16px;text-align:center;color:#4d648a;font-size:.88rem}.ft b{display:block;color:var(--ink);font-size:1rem}
+@media(max-width:500px){.ih,.ib{padding:20px}.it{text-align:left;margin:0}#inv th,#inv td{padding-left:5px;padding-right:5px;font-size:.82rem}}
+@page{margin:10mm}
+.hero{background:linear-gradient(135deg,#04122e,#0b63ce);color:#fff;border-radius:18px;padding:22px;margin-bottom:16px}
+.hero h1{margin:0;font-size:1.4rem}.hero p{margin:4px 0 14px;color:#c6d8f5}
+.hero .row{margin:0}.hero .btn{background:#fff;color:var(--ink)}
+.stat,.box{box-shadow:0 8px 24px rgba(10,42,94,.07)}
+.chart{display:flex;align-items:flex-end;gap:6px;height:170px;overflow-x:auto}
+.day{flex:1;min-width:24px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:.7rem}
+.bars{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:2px}
+.bars i{width:9px;border-radius:4px 4px 0 0;background:var(--sky)}.bars i+i,.key i+i{background:#f08a4b}
+.hb{margin:10px 0}.hb div{display:flex;justify-content:space-between;font-size:.9rem}.hb u{display:block;height:9px;border-radius:9px;background:linear-gradient(90deg,var(--blue),var(--sky))}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--green);color:#fff;padding:11px 20px;border-radius:999px;font-weight:600;z-index:5;white-space:nowrap}
+tr:hover td{background:#f6fbff}
+#lock{max-width:380px;margin:30px auto;padding:0 16px}
+dialog{border:0;border-radius:16px;padding:22px;width:min(320px,90vw);color:var(--ink)}dialog::backdrop{background:rgba(4,18,46,.6)}
+.check{display:flex;gap:8px;align-items:center}.check input{width:auto;margin:0}
+.link{background:none;border:0;color:var(--blue);cursor:pointer;font:inherit}
+#lockbtn{float:right;background:none;border:1px solid #31507f;color:#fff;border-radius:999px;padding:4px 14px;cursor:pointer}
+@media print{#lock,#toast{display:none}body{background:#fff}body *{visibility:hidden}#inv,#inv *{visibility:visible}#inv{position:absolute;inset:0 0 auto 0;border:0;box-shadow:none}header,nav{display:none}}
+</style></head><body>
+<header><b>AquaQuad<em>RO</em></b> Manager<button id="lockbtn" type="button" hidden>Lock</button></header>
+<div id="lock" hidden><form class="box" id="fu"><h2>Enter PIN</h2><label>PIN<input type="password" id="up" inputmode="numeric" autocomplete="off" required></label><div class="row"><button class="btn">Unlock</button><span id="um" role="status"></span></div></form>
+<form class="box" id="fl"><h2>Employee attendance</h2><label>Your name<select id="lemp" required></select></label><div class="row"><button class="btn" value="in">Check in</button><button class="btn alt" value="out">Check out</button><span id="lm" role="status"></span></div></form></div>
+<dialog id="dlg"><form method="dialog"><label>Enter PIN to continue<input type="password" id="dp" inputmode="numeric" autocomplete="off"></label><div class="row"><button class="btn" value="ok">OK</button><button class="btn alt" value="no">Cancel</button></div></form></dialog>
+<nav id="nav"></nav>
+<main>
+<section id="dash"><div class="hero"><h1 id="hi"></h1><p id="td"></p><div class="row"><button class="btn" data-tab="sales">+ Sales</button><button class="btn" data-tab="exp">+ Expense</button><button class="btn" data-tab="bill">+ Invoice</button></div></div><div class="box"><div class="grid"><label>Month<input type="month" id="month"></label></div></div>
+<div class="stats" id="stats"></div><div class="box"><h2>Sales and expenses by day</h2><p class="note">Blue: sales. Orange: expenses.</p><div class="chart" id="chart"></div></div>
+<div class="box"><h2>Where the money went</h2><div id="split"></div></div>
+<div class="box"><h2>Daily report</h2><div class="row" style="margin:0 0 10px"><button class="btn alt" id="csv">Download Excel (CSV)</button></div><div class="scroll" id="daily"></div></div></section>
+
+<section id="sales"><form class="box" id="fs"><h2>Daily sales entry</h2><div class="grid">
+<label>Date<input type="date" name="date" required></label>
+<label>19 L gallons sent<input type="number" name="gal" min="0" value="0" required></label>
+<label>Gallon rate (Rs.)<input type="number" name="gr" min="0" value="130" required></label>
+<label>1000 L tanks sent<input type="number" name="tank" min="0" value="0" required></label>
+<label>Tank rate (Rs.)<input type="number" name="tr" min="0" value="1200" required></label>
+<label>Bottles sold<input type="number" name="bot" min="0" value="0" required></label>
+<label>Bottle price (Rs.)<input type="number" name="br" min="0" value="250" required></label>
+</div>
+<div class="row"><button class="btn">Save sales</button></div></form><div class="box"><h2>Sales entries</h2><div class="scroll" id="ls"></div></div></section>
+
+<section id="exp"><form class="box" id="fe"><h2>Expense entry</h2><div class="grid">
+<label>Date<input type="date" name="date" required></label>
+<label>Type<select name="type"><option>Shop rent</option><option>Fuel</option><option>Electricity bill</option><option>Employee salary</option><option>Other</option></select></label>
+<label>Amount (Rs.)<input type="number" name="amt" min="1" required></label>
+<label>Details<input name="note"></label>
+</div>
+<div class="row"><button class="btn">Save expense</button></div></form><div class="box"><h2>Expenses</h2><div class="scroll" id="le"></div></div></section>
+
+<section id="att"><form class="box" id="fa"><h2>Mark my attendance</h2><div class="grid">
+<label>Your name<select name="emp" id="emp" required></select></label></div>
+<div class="row"><button class="btn" value="in">Check in</button><button class="btn alt" value="out">Check out</button><span id="am" role="status"></span></div>
+<p class="note">Date and time are taken from this device.</p></form>
+<div class="box"><h2>Attendance</h2><div class="grid"><label>Month<input type="month" id="amonth"></label></div><div class="scroll" id="sum"></div><div class="scroll" id="la"></div></div></section>
+
+<section id="cust">
+<form class="box" id="fc"><h2>Add customer</h2><div class="grid"><label>Name<input name="name" required></label><label>Phone<input name="phone" type="tel"></label><label>Address<input name="addr"></label>
+<label>Old balance (Rs.)<input type="number" name="open" value="0"></label><label>Bottles already with customer<input type="number" name="obot" min="0" value="0"></label>
+<label class="check"><input type="checkbox" name="monthly"> Monthly plan</label></div><div class="row"><button class="btn">Add customer</button></div></form>
+<form class="box" id="fk"><h2>Delivery or payment</h2><div class="grid"><label>Customer<select name="cid" id="kc" required></select></label><label>Date<input type="date" name="date" required></label>
+<label>19 L gallons<input type="number" name="gal" min="0" value="0"></label><label>Gallon rate<input type="number" name="gr" min="0" value="130"></label>
+<label>1000 L tanks<input type="number" name="tank" min="0" value="0"></label><label>Tank rate<input type="number" name="tr" min="0" value="1200"></label>
+<label>Bottles given<input type="number" name="bout" min="0" value="0"></label><label>Bottles returned<input type="number" name="bin" min="0" value="0"></label>
+<label>Bottles sold<input type="number" name="bot" min="0" value="0"></label><label>Bottle price<input type="number" name="br" min="0" value="250"></label>
+<label>Cash received (Rs.)<input type="number" name="got" min="0" value="0"></label></div><div class="row"><button class="btn">Save to khata</button></div>
+<p class="note">This updates the customer's khata only. Add the day's gallons and tanks in Sales as usual. Sold bottles are not counted in "Bottles given".</p></form>
+<div class="box"><h2>Customers</h2><input id="cfind" placeholder="Search customer" aria-label="Search customer"><div class="scroll" id="lc"></div></div>
+<div class="box" id="khata" hidden><h2 id="kn"></h2><div class="scroll" id="kl"></div></div>
+<div class="box"><h2>Monthly bills</h2><div class="grid"><label>Bill month<input type="month" id="bmonth"></label></div><div class="scroll" id="lm2"></div></div>
+</section>
+<section id="bill"><form class="box" id="fi"><h2>New invoice</h2><div class="grid">
+<label>Customer name<input name="name" required></label><label>Phone<input name="phone" type="tel"></label><label>Address<input name="addr"></label>
+<label>Date<input type="date" name="date" required></label>
+<label>19 L gallons<input type="number" name="gal" min="0" value="0"></label><label>Gallon rate<input type="number" name="gr" min="0" value="130"></label>
+<label>1000 L tanks<input type="number" name="tank" min="0" value="0"></label><label>Tank rate<input type="number" name="tr" min="0" value="1200"></label>
+<label>Bottles<input type="number" name="bot" min="0" value="0"></label><label>Bottle price<input type="number" name="br" min="0" value="250"></label>
+<label>Status<select name="paid"><option>Unpaid</option><option>Paid</option></select></label></div>
+<div class="row"><button class="btn">Create invoice</button></div></form>
+<div class="box" id="view" hidden><div id="inv"></div><div class="row"><button class="btn" id="print">Print / Save PDF</button><button class="btn alt" id="copy">Copy for WhatsApp</button><span id="cm" role="status"></span></div></div>
+<div class="box"><h2>Saved invoices</h2><p class="note">Invoices are bills only. Record the sale in Sales so it counts in the report.</p><input id="find" placeholder="Search customer or invoice no." aria-label="Search invoices"><div class="scroll" id="li"></div></div></section>
+
+<section id="set"><form class="box" id="fn"><h2>Names</h2><div class="grid">
+<label>Add employee<input name="emp"></label></div><div class="row"><button class="btn">Add</button></div><div id="el"></div></form>
+<form class="box" id="fpin"><h2>PIN lock</h2><div class="grid"><label>New PIN (4 to 8 digits)<input type="password" id="np" inputmode="numeric" pattern="[0-9]{4,8}" autocomplete="off" required></label><label>Repeat new PIN<input type="password" id="np2" inputmode="numeric" autocomplete="off" required></label></div><div class="row"><button class="btn">Set PIN</button><button class="btn alt" type="button" id="nopin">Remove PIN</button></div><p class="note">Write the PIN down. There is no way to recover it. This stops casual access only.</p></form>
+<div class="box"><h2>Backup</h2><p class="note">Data is saved only in this browser on this device. Download a backup regularly.</p><div class="row"><button class="btn" id="bk">Download backup</button><label>Restore from backup<input type="file" id="rs" accept=".json"></label></div></div></section>
+</main><div id="toast" role="status" hidden></div>
+<script>
+const $=id=>document.getElementById(id);
+// ---- data layer: backend aane par sirf load() aur save() badalni hain ----
+const KEY='aquaquadro';
+const blank=()=>({sales:[],expenses:[],attendance:[],invoices:[],employees:[],customers:[],ledger:[],next:1});
+function load(){try{return Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)))}catch(e){return blank()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert('Data save nahi hua. Browser storage band ya full hai.')}}
+let db=load();
+// ---------------------------------------------------------------
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rs=n=>'Rs. '+Number(n).toLocaleString('en-PK');
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const now=()=>new Date().toTimeString().slice(0,5);
+const uid=()=>Date.now()+''+Math.random().toString(36).slice(2,6);
+const total=r=>r.lines?r.lines.reduce((t,l)=>t+l[3],0):r.gal*r.gr+r.tank*r.tr+r.bot*r.br;
+const read=f=>{const o=Object.fromEntries(new FormData(f));for(const k of ['gal','gr','tank','tr','bot','br','amt','open','obot','bout','bin','got'])if(k in o)o[k]=+o[k]||0;return o};
+function table(head,rows){return rows.length?'<table><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table>':'<p class="note">No entries yet.</p>'}
+const del=(list,id)=>`<button class="del" data-del="${list}" data-id="${esc(id)}">Delete</button>`;
+const sorted=a=>[...a].sort((x,y)=>y.date.localeCompare(x.date));
+function render(){
+ const m=$('month').value, inM=a=>a.filter(r=>r.date.startsWith(m));
+ const S=inM(db.sales),E=inM(db.expenses),sum=(a,f)=>a.reduce((t,r)=>t+f(r),0);
+ const inc=sum(S,total),out=sum(E,r=>r.amt);
+ $('stats').innerHTML=[['Gallons sent',sum(S,r=>r.gal)],['Tanks sent',sum(S,r=>r.tank)],['Sales',rs(inc)],['Expenses',rs(out)],[inc>=out?'Profit':'Loss',rs(Math.abs(inc-out))],['Customer udhaar (total)',rs(sum(db.customers,c=>Math.max(0,khata(c).bal)))],['Bottles with customers',sum(db.customers,c=>khata(c).bottles)]].map(x=>`<div class="stat"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('');
+ const days=[...new Set([...S,...E].map(r=>r.date))].sort().reverse();
+ $('daily').innerHTML=table(['Date','Gallons','Tanks','Sales','Expenses','Net'],days.map(d=>{const s=S.filter(r=>r.date==d),i=sum(s,total),o=sum(E.filter(r=>r.date==d),r=>r.amt);return[esc(d),sum(s,r=>r.gal),sum(s,r=>r.tank),rs(i),rs(o),rs(i-o)]}));
+ extra(S,E,days,sum);custRender();
+ $('ls').innerHTML=table(['Date','Gallons','Tanks','Bottles','Total',''],sorted(db.sales).map(r=>[esc(r.date),r.gal,r.tank,r.bot,rs(total(r)),del('sales',r.id)]));
+ $('le').innerHTML=table(['Date','Type','Amount','Details',''],sorted(db.expenses).map(r=>[esc(r.date),esc(r.type),rs(r.amt),esc(r.note),del('expenses',r.id)]));
+ const am=$('amonth').value,A=db.attendance.filter(r=>r.date.startsWith(am));
+ $('sum').innerHTML=table(['Employee','Days present'],db.employees.map(n=>[esc(n),A.filter(r=>r.emp==n).length]));
+ $('la').innerHTML=table(['Date','Employee','In','Out',''],sorted(A).map(r=>[esc(r.date),esc(r.emp),esc(r.in),esc(r.out||'-'),del('attendance',r.id)]));
+ $('li').innerHTML=table(['No.','Date','Customer','Total','Status','',''],[...db.invoices].reverse().filter(r=>(r.name+' '+r.no).toLowerCase().includes($('find').value.toLowerCase())).map(r=>[esc(r.no),esc(r.date),esc(r.name),rs(total(r)),r.cid?(billInfo(r).left<=0?'Paid':'Unpaid'):`<button class="link" data-paid="${esc(r.id)}">${esc(r.paid)}</button>`,`<button class="del" style="color:var(--blue)" data-view="${esc(r.id)}">Open</button>`,del('invoices',r.id)]));
+ const sel=$('emp').value;$('emp').innerHTML='<option value="">Select name</option>'+db.employees.map(n=>`<option>${esc(n)}</option>`).join('');$('emp').value=sel;
+ $('el').innerHTML=table(['Employee',''],db.employees.map((n,i)=>[esc(n),`<button type="button" class="del" data-emp="${i}">Remove</button>`]));
+}
+function extra(S,E,days,sum){
+ const t=today(),ts=db.sales.filter(r=>r.date==t),h=new Date().getHours();
+ $('hi').textContent=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+ $('td').textContent='Today: '+sum(ts,r=>r.gal)+' gallons, '+sum(ts,r=>r.tank)+' tanks, '+rs(sum(ts,total))+' sales';
+ const D=[...days].reverse().map(d=>[d,sum(S.filter(r=>r.date==d),total),sum(E.filter(r=>r.date==d),r=>r.amt)]),max=Math.max(1,...D.flatMap(x=>[x[1],x[2]]));
+ $('chart').innerHTML=D.length?D.map(x=>`<div class="day" title="${esc(x[0])}: sales ${rs(x[1])}, expenses ${rs(x[2])}"><div class="bars"><i style="height:${100*x[1]/max}%"></i><i style="height:${100*x[2]/max}%"></i></div>${esc(x[0].slice(8))}</div>`).join(''):'<p class="note">No entries yet.</p>';
+ const by={};E.forEach(r=>by[r.type]=(by[r.type]||0)+r.amt);const top=Math.max(1,...Object.values(by));
+ $('split').innerHTML=Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="hb"><div><span>${esc(k)}</span><b>${rs(v)}</b></div><u style="width:${100*v/top}%"></u></div>`).join('')||'<p class="note">No expenses yet.</p>';
+}
+let tt;function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,2000)}
+$('find').oninput=()=>render();
+$('csv').onclick=()=>{const m=$('month').value,q=v=>'"'+String(v??'').replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';
+ const rows=[['Date','Entry','Gallons','Tanks','Bottles','Sales','Expense','Details'],...db.sales.filter(r=>r.date.startsWith(m)).map(r=>[r.date,'Sale',r.gal,r.tank,r.bot,total(r),'','']),...db.expenses.filter(r=>r.date.startsWith(m)).map(r=>[r.date,r.type,'','','','',r.amt,r.note])];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));a.download='aquaquadro-'+m+'.csv';a.click()};
+// ---- customers, khata, bottles ----
+const cust=id=>db.customers.find(c=>c.id==id);
+function khata(c){const L=db.ledger.filter(x=>x.cid==c.id);return{L,bal:L.reduce((t,x)=>t+total(x)-x.got,c.open),bottles:L.reduce((t,x)=>t+x.bout-x.bin,c.obot)}}
+function billInfo(r){const c=cust(r.cid);if(!c)return{prev:r.prev,got:r.got,left:r.prev+total(r)-r.got};
+ const L=khata(c).L,m=r.month,sum=(a,f)=>a.reduce((t,x)=>t+f(x),0),before=L.filter(x=>x.date.slice(0,7)<m),upto=L.filter(x=>x.date.slice(0,7)<=m);
+ const prev=c.open+sum(before,total)-sum(before,x=>x.got),got=sum(L.filter(x=>x.date.slice(0,7)>=m),x=>x.got);
+ return{prev,got,left:c.open+sum(upto,total)-sum(L,x=>x.got)}}
+let openId;
+function custRender(){
+ const sel=$('kc').value;$('kc').innerHTML='<option value="">Select customer</option>'+db.customers.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');$('kc').value=sel;
+ const q=$('cfind').value.toLowerCase();
+ $('lc').innerHTML=table(['Name','Phone','Plan','Balance','Bottles','',''],db.customers.filter(c=>c.name.toLowerCase().includes(q)).map(c=>{const k=khata(c);return[esc(c.name),esc(c.phone),`<button class="link" data-plan="${esc(c.id)}">${c.monthly?'Monthly':'Normal'}</button>`,rs(k.bal),k.bottles,`<button class="link" data-khata="${esc(c.id)}">Khata</button>`,del('customers',c.id)]}));
+ const c=cust(openId);$('khata').hidden=!c;
+ if(c){const k=khata(c);$('kn').textContent=c.name+': balance '+rs(k.bal)+', bottles '+k.bottles;
+  $('kl').innerHTML=`<p class="note">Old balance ${rs(c.open)}, old bottles ${c.obot}</p>`+table(['Date','Gallons','Tanks','Given','Returned','Sold','Charge','Received',''],sorted(k.L).map(x=>[esc(x.date),x.gal,x.tank,x.bout,x.bin,x.bot,rs(total(x)),rs(x.got),del('ledger',x.id)]))}
+ const m=$('bmonth').value;
+ $('lm2').innerHTML=table(['Customer','Gallons','Tanks','This month','Balance',''],db.customers.filter(c=>c.monthly).map(c=>{const k=khata(c),L=k.L.filter(x=>x.date.startsWith(m));return[esc(c.name),L.reduce((t,x)=>t+x.gal,0),L.reduce((t,x)=>t+x.tank,0),rs(L.reduce((t,x)=>t+total(x),0)),rs(k.bal),`<button class="btn" data-mbill="${esc(c.id)}">Bill</button>`]}));
+}
+function monthBill(c){const m=$('bmonth').value,L=db.ledger.filter(x=>x.cid==c.id&&x.date.startsWith(m));
+ const lines=[];for(const [label,qk,rk] of [['19 L gallon','gal','gr'],['1000 L water','tank','tr'],['19 L bottle','bot','br']]){const by={};L.forEach(x=>{if(x[qk])by[x[rk]]=(by[x[rk]]||0)+x[qk]});for(const [rate,n] of Object.entries(by))lines.push([label,n,+rate,n*rate])}
+ let r=db.invoices.find(x=>x.cid==c.id&&x.month==m);
+ if(!lines.length&&c.open+db.ledger.filter(x=>x.cid==c.id).reduce((t,x)=>t+total(x)-x.got,0)<=0&&!r)return toast('Nothing to bill for this month');
+ if(!r){r={id:uid(),no:'AQ-'+String(db.next++).padStart(4,'0'),cid:c.id,month:m};db.invoices.push(r)}
+ Object.assign(r,{date:today(),name:c.name,phone:c.phone,addr:c.addr,lines,gal:0,gr:0,tank:0,tr:0,bot:0,br:0});const b=billInfo(r);r.prev=b.prev;r.got=b.got;
+ save();render();show('bill');invoice(r)}
+$('fc').onsubmit=e=>{e.preventDefault();const o=read(e.target);o.name=o.name.trim();if(!o.name)return;if(db.customers.some(c=>c.name.toLowerCase()==o.name.toLowerCase()&&c.phone==o.phone))return alert('Ye customer pehle se maujood hai.');db.customers.push({id:uid(),...o,monthly:!!o.monthly});save();e.target.reset();render();toast('Customer added')};
+$('fk').onsubmit=e=>{e.preventDefault();const o=read(e.target),c=cust(o.cid);if(!c)return;
+ if(!(o.gal||o.tank||o.bot||o.bout||o.bin||o.got))return alert('Koi quantity ya raqam likhein.');
+ if(khata(c).bottles+o.bout-o.bin<0)return alert('Itni bottles is customer ke paas nahi hain.');
+ db.ledger.push({id:uid(),...o});save();openId=c.id;e.target.reset();dates();render();toast('Khata updated')};
+$('cfind').oninput=$('bmonth').onchange=()=>render();
+// ---- PIN lock ----
+const PKEY='aquaquadro-pin';
+const getPin=()=>{try{return localStorage.getItem(PKEY)}catch(e){return null}};
+const hash=p=>{let h=2166136261;for(const c of 'aq'+p)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return String(h)};
+function askPin(){return new Promise(res=>{if(!getPin())return res(true);const d=$('dlg');$('dp').value='';d.returnValue='';d.onclose=()=>{const ok=d.returnValue=='ok'&&hash($('dp').value)==getPin();if(d.returnValue=='ok'&&!ok)alert('Ghalat PIN.');res(ok)};d.showModal()})}
+function lock(on){$('lock').hidden=!on;document.querySelector('main').hidden=$('nav').hidden=on;$('lockbtn').hidden=on||!getPin();
+ if(on){$('view').hidden=true;$('inv').innerHTML='';$('up').value='';$('um').textContent=$('lm').textContent='';$('lemp').innerHTML='<option value="">Select name</option>'+db.employees.map(n=>`<option>${esc(n)}</option>`).join('');if($('dlg').open)$('dlg').close()}}
+let tries=0,wait=0;
+$('fu').onsubmit=e=>{e.preventDefault();if(Date.now()<wait)return $('um').textContent='Wait 30 seconds';if(hash($('up').value)==getPin()){tries=0;lock(false)}else{$('um').textContent='Wrong PIN';$('up').value='';if(++tries>=5){tries=0;wait=Date.now()+3e4}}};
+$('fl').onsubmit=e=>{e.preventDefault();$('lm').textContent=mark($('lemp').value,e.submitter.value);render()};
+$('lockbtn').onclick=()=>lock(true);
+let idle;const bump=()=>{clearTimeout(idle);idle=setTimeout(()=>{if(getPin())lock(true)},3e5)};['pointerdown','keydown'].forEach(t=>addEventListener(t,bump));bump();
+$('fpin').onsubmit=async e=>{e.preventDefault();const f=e.target,a=$('np').value;if(a!==$('np2').value)return alert('Dono PIN match nahi karte.');if(!await askPin())return;try{localStorage.setItem(PKEY,hash(a))}catch(x){return alert('PIN save nahi hua.')}f.reset();lock(false);toast('PIN set')};
+$('nopin').onclick=async()=>{if(getPin()&&await askPin()){localStorage.removeItem(PKEY);lock(false);toast('PIN removed')}};
+const tabs={dash:'Dashboard',cust:'Customers',sales:'Sales',exp:'Expenses',att:'Attendance',bill:'Invoice',set:'Settings'};
+function show(t){for(const k in tabs){$(k).hidden=k!=t;document.querySelector(`[data-tab=${k}]`).classList.toggle('on',k==t)}}
+$('nav').innerHTML=Object.entries(tabs).map(([k,v])=>`<button data-tab="${k}">${v}</button>`).join('');
+function dates(){document.querySelectorAll('input[name=date]').forEach(i=>i.value=today())}
+for(const [f,list] of [['fs','sales'],['fe','expenses']])$(f).onsubmit=e=>{e.preventDefault();const o=read(e.target);if(list=='sales'&&!(o.gal||o.tank||o.bot))return alert('Gallon, tank ya bottle ki quantity likhein.');db[list].push({id:uid(),...o});save();e.target.reset();dates();render();toast('Saved')};
+function mark(n,kind){const d=today(),r=db.attendance.find(x=>x.emp==n&&x.date==d);let msg;
+ if(kind=='in'){if(r)msg='Already checked in at '+r.in;else{db.attendance.push({id:uid(),emp:n,date:d,in:now()});msg='Checked in'}}
+ else{if(!r)msg='Check in first';else if(r.out)msg='Already checked out at '+r.out;else{r.out=now();msg='Checked out'}}
+ save();return msg}
+$('fa').onsubmit=e=>{e.preventDefault();const msg=mark($('emp').value,e.submitter.value);render();$('am').textContent=msg};
+let cur;
+function invoice(r){cur=r;const lines=r.lines||[['19 L gallon',r.gal,r.gr],['1000 L water',r.tank,r.tr],['19 L bottle',r.bot,r.br]].filter(l=>l[1]>0).map(l=>[l[0],l[1],l[2],l[1]*l[2]]);
+ const b=r.cid?billInfo(r):null,paid=b?b.left<=0:r.paid=='Paid';
+ const drop='<svg viewBox="0 0 32 40" aria-hidden="true"><path d="M16 1C16 1 2 18 2 26a14 13 0 0 0 28 0C30 18 16 1 16 1z" fill="#1ea7ff"/><path d="M6 27q5-4 10 0t10 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>';
+ $('inv').innerHTML=`<div class="ih"><div class="logo">${drop}<div><div class="wm"><i>Aqua</i>Quad<em>RO</em></div><small>PURE WATER, PURE TRUST</small></div></div><div class="it"><h3>INVOICE</h3><div>No. ${esc(r.no)}</div><div>Date: ${esc(r.date)}</div></div></div><div class="stripe"></div><div class="ib"><div class="meta"><div><small>BILL TO</small><strong>${esc(r.name)}</strong><br>${esc(r.phone)}<br>${esc(r.addr)}</div><span class="badge ${paid?'Paid':''}">${paid?'PAID':'UNPAID'}</span></div>${table(['Item','Qty','Rate','Amount'],lines.map(l=>[esc(l[0]),l[1],rs(l[2]),rs(l[3])]))}${b?table(['Summary','Amount'],[['This month',rs(total(r))],['Previous balance',rs(b.prev)],['Received',rs(b.got)]]):''}<div class="tot"><span>${b?'Amount due':'Total'}</span><strong>${rs(b?b.left:total(r))}</strong></div><div class="ft"><b>Thank you for your order!</b>North Karachi and North Nazimabad · 10 AM to 9 PM</div></div>`;
+ $('view').hidden=false;$('cm').textContent='';$('view').scrollIntoView()}
+$('fi').onsubmit=e=>{e.preventDefault();const o=read(e.target);if(!total(o))return alert('Kam az kam aik item ki quantity likhein.');const r={id:uid(),no:'AQ-'+String(db.next++).padStart(4,'0'),...o};db.invoices.push(r);save();e.target.reset();dates();render();invoice(r)};
+$('print').onclick=()=>print();
+$('copy').onclick=()=>{const t=$('inv').innerText;const fail=()=>{getSelection().selectAllChildren($('inv'));$('cm').textContent='Selected. Copy it now.'};navigator.clipboard?navigator.clipboard.writeText(t).then(()=>$('cm').textContent='Copied',fail):fail()};
+$('fn').onsubmit=e=>{e.preventDefault();const n=e.target.emp.value.trim();if(n&&!db.employees.includes(n))db.employees.push(n);e.target.reset();save();render()};
+document.onclick=async e=>{const d=e.target.dataset;
+ if(d.tab)show(d.tab);
+ else if(d.khata){openId=d.khata;render();$('khata').scrollIntoView()}
+ else if(d.mbill)monthBill(cust(d.mbill));
+ else if(d.plan){const c=cust(d.plan);c.monthly=!c.monthly;save();render()}
+ else if(d.del){if(confirm('Delete this entry?')&&await askPin()){db[d.del]=db[d.del].filter(r=>r.id!=d.id);if(d.del=='customers')db.ledger=db.ledger.filter(r=>r.cid!=d.id);save();render();if(d.del=='invoices')$('view').hidden=true}}
+ else if(d.emp){if(confirm('Remove this employee?')&&await askPin()){db.employees.splice(+d.emp,1);save();render()}}
+ else if(d.view)invoice(db.invoices.find(r=>r.id==d.view));
+ else if(d.paid){const r=db.invoices.find(x=>x.id==d.paid);r.paid=r.paid=='Paid'?'Unpaid':'Paid';save();render();if(cur&&cur.id==r.id&&!$('view').hidden)invoice(r)}};
+$('bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='aquaquadro-backup-'+today()+'.json';a.click()};
+$('rs').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(async t=>{const d=JSON.parse(t);if(!['sales','expenses','attendance','invoices','employees'].every(k=>Array.isArray(d[k])))throw 0;if(confirm('Current data is backup se badal jayega. Continue?')&&await askPin()){db=Object.assign(blank(),d);save();location.reload()}}).catch(()=>alert('Ye sahi backup file nahi hai.'))};
+$('month').value=$('amonth').value=$('bmonth').value=today().slice(0,7);$('month').onchange=$('amonth').onchange=render;
+dates();render();show('dash');lock(!!getPin());
+</script></body></html>
